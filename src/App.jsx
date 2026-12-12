@@ -878,6 +878,40 @@ function JarvisAssistantContent() {
     stopSpeaking();
 
     const SpeechRecognition =
+      const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (window.Capacitor?.isNativePlatform?.()) {
+  try {
+    const permission = await SpeechRecognition.requestPermissions();
+
+    if (permission.speechRecognition !== 'granted') {
+      setMicPermission('denied');
+      setErrorBanner('Speech recognition permission denied.');
+      return;
+    }
+
+    const result = await SpeechRecognition.start({
+      language: settings.language === 'hinglish' ? 'en-IN' : 'hi-IN',
+      maxResults: 1,
+      partialResults: true,
+      popup: true
+    });
+
+    const transcript = result.matches?.[0] || '';
+
+    if (transcript) {
+      setLiveTranscript(transcript);
+      setCoreStatus('idle');
+      handleSendMessage(transcript);
+    }
+
+    return;
+  } catch (error) {
+    setErrorBanner('Native voice error: ' + error.message);
+    return;
+  }
+}
+
       typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
 
     if (!SpeechRecognition) {
