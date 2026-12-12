@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
+  import { SpeechRecognition } from '@capacitor-community/speech-recognition';
   Mic, MicOff, Send, Volume2, VolumeX, Plus, Trash2, Edit3, Check, X,
   Settings, Globe, MessageSquare, Shield, Cpu, Activity, Clock, Wifi,
   Copy, ChevronLeft, ChevronRight, Sparkles, Sliders, User, AlertCircle,
